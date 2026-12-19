@@ -356,11 +356,17 @@ class _MarkPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final r = size.height / 2;
-    canvas.drawLine(Offset(r, r), Offset(size.width - r, r), Paint()
+    // Drawn like the app icon: o-o, two rings and the line between them.
+    final w = size.height * .24;
+    Paint ring(Color c) => Paint()
+      ..color = c
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w;
+    canvas.drawLine(Offset(r * 2 - w / 2, r), Offset(size.width - r * 2 + w / 2, r), Paint()
       ..color = ink
-      ..strokeWidth = size.height * .14);
-    canvas.drawCircle(Offset(r, r), r, Paint()..color = you);
-    canvas.drawCircle(Offset(size.width - r, r), r, Paint()..color = ink);
+      ..strokeWidth = w);
+    canvas.drawCircle(Offset(r, r), r - w / 2, ring(you));
+    canvas.drawCircle(Offset(size.width - r, r), r - w / 2, ring(ink));
   }
 
   @override
