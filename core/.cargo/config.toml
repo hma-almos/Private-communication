@@ -1,0 +1,5 @@
+# Tests and build scripts write temporary data next to the project (drive D:),
+# not into the user's Temp folder on the system drive.
+[env]
+TMP = { value = "../.cache/tmp", relative = true, force = true }
+TEMP = { value = "../.cache/tmp", relative = true, force = true }
